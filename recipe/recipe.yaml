@@ -24,6 +24,7 @@ requirements:
   host:
     - python
     - setuptools >=61
+    - wheel
     - pip
   run:
     - python
@@ -34,6 +35,14 @@ tests:
         - crcmod
         - crcmod._crcfunext
       pip_check: true
+  - script:
+      - pytest tests
+    requirements:
+      run:
+        - pytest
+    files:
+      source:
+        - tests/
 
 about:
   summary: CRC generator - modernized
